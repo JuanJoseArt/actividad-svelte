@@ -1,0 +1,162 @@
+/* ===== UI Polished – sin cambiar tu HTML ===== */
+
+/* Layout general de página (usa el <main class="main-container"> del layout) */
+.main-container {
+  width: 100%;
+  max-width: 980px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+}
+
+/* Título y subtítulo del panel */
+.main-container h1 {
+  text-align: center;
+  margin-bottom: .5rem;
+  letter-spacing: -0.02em;
+}
+
+.main-container h1 + p,
+.main-container .subtitle {
+  text-align: center;
+  margin: 0 auto 1.5rem auto;
+  color: var(--color-subtext);
+  max-width: 720px;
+  font-size: 0.98rem;
+}
+
+/* Contenedor principal del listado (funciona para cualquier <ul> directo) */
+.main-container > ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 720px;
+}
+
+/* Cada item como “card” elegante */
+.main-container > ul > li {
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .25s ease, border-color .25s ease;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Línea de separación que tenías: la reemplazamos por la sombra/espaciado.
+   Si tu HTML trae <hr>, lo suavizamos: */
+.main-container hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  margin: 10px 0;
+}
+
+/* Avatar opcional si en algún momento agregas imágenes */
+.main-container > ul > li img,
+.main-container > ul > li .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 44px;
+  background: rgba(255,255,255,.06);
+}
+
+/* Columna de texto del usuario (funciona con cualquier <div> o <p>) */
+.main-container > ul > li > *:not(img):not(.avatar) {
+  display: grid;
+  gap: 4px;
+}
+
+/* Nombre (primer texto fuerte que aparezca) */
+.main-container > ul > li strong,
+.main-container > ul > li b {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--color-text);
+}
+
+/* Email */
+.main-container > ul > li a,
+.main-container > ul > li .email,
+.main-container > ul > li p {
+  color: var(--color-subtext);
+  font-size: .94rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Ciudad */
+.main-container > ul > li em,
+.main-container > ul > li .city {
+  font-style: normal;
+  color: var(--color-subtext);
+  opacity: .85;
+  font-size: .92rem;
+}
+
+/* Hover/press */
+.main-container > ul > li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.22);
+  border-color: rgba(255,255,255,.16);
+}
+.main-container > ul > li:active {
+  transform: translateY(-1px);
+}
+
+/* Encabezado “Usuarios…” si lo tienes como <h3> encima de la lista */
+.main-container h3 {
+  text-align: center;
+  margin: 18px auto 10px;
+  color: var(--color-subtext);
+  font-weight: 600;
+}
+
+/* Navbar (Header.svelte) – sin tocar tu componente */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.04)
+  );
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+header a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  opacity: .9;
+}
+header a:hover {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (min-width: 680px) {
+  .main-container > ul > li {
+    padding: 20px 22px;
+  }
+}
+@media (max-width: 480px) {
+  .main-container {
+    margin-top: 1.5rem;
+  }
+  .main-container > ul > li {
+    gap: 10px;
+    padding: 14px 14px;
+  }
+}
